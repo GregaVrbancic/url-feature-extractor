@@ -334,10 +334,13 @@ def google_search(url):
     data.encoding = 'ISO-8859-1'
     soup = BeautifulSoup(str(data.content), "html.parser")
     try:
-        (soup.find(id="rso").find(
-            "div").find("div").find("h3").find("a"))['href']
+        (soup.find(id="rso").find("div").find("div").find("h3").find("a"))['href']
         return True
     except AttributeError:
+        return False
+    except TypeError:
+        return False
+    except Exception:
         return False
 
 
@@ -393,7 +396,7 @@ def check_rbl(domain):
 def check_time_response(domain):
     """Return the response time in seconds."""
     try:
-        latency = requests.get(domain, headers={'Cache-Control': 'no-cache'}).elapsed.total_seconds()
+        latency = requests.get(domain, headers={'Cache-Control': 'no-cache'}, timeout=15).elapsed.total_seconds()
         return latency
     except Exception:
         return '?'
